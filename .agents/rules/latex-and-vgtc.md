@@ -7,8 +7,9 @@ All `.tex` files in this repository MUST adhere to these authoring, typesetting,
 ## 1. Repository & Template Invariants
 
 - **Single-File Manuscript (`document.tex`)**: Keep the full manuscript in [document.tex](../../document.tex) and citations in [reference.bib](../../reference.bib). Do not split sections into separate `.tex` files unless explicitly requested.
-- **Immutable Class & Bibliography Styles**: Never modify `vgtc.cls` or `abbrv-doi*.bst`.
-- **Track Scope**: `vgtc.cls` is for IEEE VGTC conferences (IEEE VIS Short Papers/Posters, IEEE PacificVis Conference/VisNotes/Posters, IEEE VR). For **IEEE TVCG / IEEE VIS Journal Track**, migrate to `ieeevgtc/tvcg-journal-latex` rather than adding `[journal]`.
+- **Immutable Class & Bibliography Styles**: Never modify root `vgtc.cls`, `tvcg/vgtc.cls`, `tvcg/diamondrule.pdf`, or any `abbrv-doi*.bst` file.
+- **Track Scope & Bundled TVCG Switch**: Root `vgtc.cls` (`2026/07/17`) is for IEEE VGTC conferences (IEEE VIS Short Papers/Posters, IEEE PacificVis Conference/VisNotes/Posters, IEEE VR). For **IEEE TVCG / IEEE VIS or PacificVis Journal Track**, switch to the bundled [tvcg/](../../tvcg/) template (`cp tvcg/vgtc.cls tvcg/diamondrule.pdf tvcg/abbrv-doi*.bst .`), follow [tvcg/template.tex](../../tvcg/template.tex), remove conference-only `\vgtcinsertpkg` (which triggers `\ClassError` in TVCG `vgtc.cls`) and `\shortauthor`, adopt `\authororcid` + `\authorfooter` instead of `\affiliation`, keep `diamondrule.pdf` accessible (`{./}` in `\graphicspath` or root), and use `hideappendix` or `protectagainstpdfendlink` options as needed.
+- **Single Standardized Build Environment**: Build exclusively via Docker (`texlive/texlive:latest`) using `make pdf` / `make check` (no local TeX fallback).
 - **Synced PDF Output**: Rebuild and verify [document.pdf](../../document.pdf) (`make check` or `make pdf`) after manuscript edits so the committed PDF always matches [document.tex](../../document.tex).
 - **Avoid Obsolete Packages**: Never load deprecated `\usepackage{tabu}` (removed from VGTC 2026); use `booktabs` and standard `tabular`/`tabularx`. Never add `% !TeX program = pdflatex` comments that override `latexmk` / `.latexmkrc`.
 

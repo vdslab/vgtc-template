@@ -6,15 +6,16 @@ Canonical operational instructions for AI coding agents (**Antigravity**, **Code
 
 ## 1. Repository Scope & Layout
 
-- **Template Provenance**: Synced from official [ieeevgtc/vgtc_conference_latex](https://github.com/ieeevgtc/vgtc_conference_latex) (`vgtc.cls [2026/07/17]`) for IEEE VGTC-sponsored conferences (IEEE VIS Short Papers/Posters, IEEE PacificVis Conference Track/VisNotes/Posters, IEEE VR).
-- **Journal Track Note**: For **IEEE TVCG** or **IEEE VIS Journal Track** submissions, replace `vgtc.cls` and template headers with the official [ieeevgtc/tvcg-journal-latex](https://github.com/ieeevgtc/tvcg-journal-latex) template rather than adding `[journal]` here.
+- **Template Provenance (Conference Default)**: Synced from official [ieeevgtc/vgtc_conference_latex](https://github.com/ieeevgtc/vgtc_conference_latex) (`vgtc.cls [2026/07/17]`) for IEEE VGTC-sponsored conferences (IEEE VIS Short Papers/Posters, IEEE PacificVis Conference Track/VisNotes/Posters, IEEE VR).
+- **Bundled TVCG Journal Track Template ([tvcg/](tvcg/))**: Official [ieeevgtc/tvcg-journal-latex](https://github.com/ieeevgtc/tvcg-journal-latex) files (`vgtc.cls`, `diamondrule.pdf`, `abbrv-doi*.bst`, and `template.tex`) are bundled under [tvcg/](tvcg/) for **IEEE TVCG** or **IEEE VIS / PacificVis Journal Track** submissions. To switch: run `cp tvcg/vgtc.cls tvcg/diamondrule.pdf tvcg/abbrv-doi*.bst .`, adapt [document.tex](document.tex) to `\documentclass[journal]{vgtc}` (or `[review,journal]`), `\authororcid`, and `\authorfooter` following [tvcg/template.tex](tvcg/template.tex), remove conference-only `\vgtcinsertpkg` and `\shortauthor` (TVCG `vgtc.cls` raises `\ClassError` on `\vgtcinsertpkg`), and ensure `{./}` is in `\graphicspath` or `diamondrule.pdf` stays at root.
 - **Single-File Manuscript**: Write the entire paper inside [document.tex](document.tex) with citations in [reference.bib](reference.bib). Do **not** split the manuscript into per-section `.tex` files unless explicitly requested.
-- **Immutable Template Files**: Keep [vgtc.cls](vgtc.cls) and all `abbrv-doi*.bst` files unmodified.
+- **Immutable Template Files**: Keep [vgtc.cls](vgtc.cls), [tvcg/vgtc.cls](tvcg/vgtc.cls), [tvcg/diamondrule.pdf](tvcg/diamondrule.pdf), and all `abbrv-doi*.bst` files unmodified.
 - **Compiled PDF Tracking**: Keep [document.pdf](document.pdf) up to date in Git; run `make check` (or `make pdf`) after manuscript edits so [document.pdf](document.pdf) always matches [document.tex](document.tex).
-- **Build & Verification Commands**:
+- **Build & Verification Commands (Single Docker Environment)**:
+  - `Makefile` standardizes on a single Docker build environment (`texlive/texlive:latest`) with no local TeX fallback.
   - `make lint` — Run Python 3 manuscript hygiene, naming, and style checks.
-  - `make pdf` — Compile [document.pdf](document.pdf) (uses local `latexmk`, or falls back automatically to Docker `texlive/texlive:latest`).
-  - `make check` — Run `make lint` followed by a clean strict build (`latexmk -pdf -gg -Werror`).
+  - `make pdf` — Compile [document.pdf](document.pdf) inside `texlive/texlive:latest`.
+  - `make check` — Run `make lint` followed by a clean strict build (`latexmk -pdf -gg -Werror`) inside `texlive/texlive:latest`.
   - `make clean` — Remove intermediate LaTeX auxiliary files while keeping [document.pdf](document.pdf).
 
 ---
@@ -22,7 +23,8 @@ Canonical operational instructions for AI coding agents (**Antigravity**, **Code
 ## 2. Core Mandatory Directives
 
 1. **Language Policy**:
-   - Write all agent instructions, rules, skills, and READMEs (`AGENTS.md`, `CLAUDE.md`, `.agents/**`, `scripts/README.md`, `README.md`) in **English**.
+   - Write all agent instructions, rules, and skills (`AGENTS.md`, `CLAUDE.md`, `.agents/**`, `scripts/README.md`) in **English**.
+   - Keep human-facing repository onboarding ([README.md](README.md)) in **Japanese**.
    - Write manuscript prose in [document.tex](document.tex) in **English** (Japanese notes in `%` comments are allowed; Japanese body drafting requires uncommenting `bxcjkjatype`).
    - Write `OUTLINE.md` in **Japanese**, strictly restricted to title, abstract, section headings, and single-sentence topic sentences per paragraph (see [japanese-outline](.agents/skills/japanese-outline/SKILL.md)).
 2. **Scientific Honesty & Anti-Redundancy**:
@@ -58,7 +60,7 @@ Canonical operational instructions for AI coding agents (**Antigravity**, **Code
 - [vis-paper-writing](.agents/skills/vis-paper-writing/SKILL.md): Activate when expanding `OUTLINE.md` into [document.tex](document.tex) or drafting/revising IEEE VIS / PacificVis prose, captions, equations, and tables; includes the Python linter [check_manuscript.py](.agents/skills/vis-paper-writing/scripts/check_manuscript.py).
 - [paper-critical-review](.agents/skills/paper-critical-review/SKILL.md): Activate for pre-submission mock-PC-reviewer audits across Algorithm/Technique, Visual Analytics System, and User Study tracks (fact parity, baseline completeness, claim scope, desk-reject checks).
 - [reproducible-figures-and-data](.agents/skills/reproducible-figures-and-data/SKILL.md): Activate when writing scripts in `scripts/` to fetch experiment data, validate/aggregate runs, generate `booktabs` `.tex` tables, or plot publication-grade vector figures.
-- [vgtc-build-and-check](.agents/skills/vgtc-build-and-check/SKILL.md): Activate when building [document.pdf](document.pdf), inspecting `pdfinfo`/`pdffonts`/rendered pages, or preparing final submission checks.
+- [vgtc-build-and-check](.agents/skills/vgtc-build-and-check/SKILL.md): Activate when building [document.pdf](document.pdf) via Docker (`texlive/texlive:latest`), inspecting PDF metadata/fonts/rendered pages, or preparing final submission checks.
 
 ### Supporting Guides
 - [scripts/README.md](scripts/README.md): Conventions and provenance standards for all scripts inside `scripts/`.

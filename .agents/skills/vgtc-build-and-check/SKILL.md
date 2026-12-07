@@ -1,10 +1,10 @@
 ---
 name: vgtc-build-and-check
 description: >-
-  Standardized workflow to lint, compile, inspect PDF metadata/fonts/layout, and
-  keep `document.pdf` synchronized in this IEEE VGTC repository using local
-  TeX Live or Docker (`texlive/texlive:latest`). Use this skill whenever
-  building the paper or running final pre-submission checks.
+  Standardized workflow to lint, compile inside Docker (`texlive/texlive:latest`),
+  inspect PDF metadata/fonts/layout, and keep `document.pdf` synchronized in this
+  IEEE VGTC/TVCG repository. Use this skill whenever building the paper or
+  running final pre-submission checks.
 ---
 
 # VGTC Build & Verification Skill
@@ -23,11 +23,11 @@ Run from the repository root:
    ```
    This executes `python3 .agents/skills/vis-paper-writing/scripts/check_manuscript.py document.tex` to check one-sentence-per-line formatting, number-free semantic naming, banned AI clichés, cross-reference hygiene, float ordering, `alt={...}` presence, and sentence rhythm diagnostics.
 
-2. **Clean Strict Build**:
+2. **Clean Strict Build (Docker `texlive/texlive:latest`)**:
    ```sh
    make check
    ```
-   This runs `make lint` followed by `latexmk -pdf -gg -Werror document.tex` (automatically using local `latexmk` if available, or `docker run ... texlive/texlive:latest` otherwise; force Docker anytime with `USE_DOCKER=1 make check`). Fix every LaTeX error, BibTeX warning, or undefined reference/citation until `make check` exits `0`.
+   This runs `make lint` followed by `latexmk -pdf -gg -Werror document.tex` inside the standardized `texlive/texlive:latest` Docker container (single build environment, no local TeX fallback). Fix every LaTeX error, BibTeX warning, or undefined reference/citation until `make check` exits `0`.
 
 3. **Keep `document.pdf` Tracked & Clean Auxiliary Files**:
    ```sh

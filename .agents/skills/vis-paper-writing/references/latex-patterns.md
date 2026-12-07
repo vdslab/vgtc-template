@@ -25,6 +25,36 @@ Copy-ready patterns adhering to `vgtc.cls [2026/07/17]`, one-sentence-per-line f
 \shortauthor{First Author and Second Author}
 ```
 
+### TVCG Journal Track Header & Appendix Pattern (after copying `tvcg/*` to root)
+
+```tex
+% Review submission:
+% \documentclass[review,journal]{vgtc}
+% Camera-ready TVCG / Journal Track paper:
+\documentclass[journal]{vgtc}
+
+\graphicspath{{figs/}{./}} % Ensure diamondrule.pdf is discoverable.
+\onlineid{0}
+\vgtccategory{Research}
+
+% Do NOT call \vgtcinsertpkg or \shortauthor in TVCG journal mode (\vgtcinsertpkg errors).
+\title{Descriptive Paper Title in Title Case}
+
+\author{%
+  \authororcid{First Author}{0000-0000-0000-0000} and
+  Second Author
+}
+
+\authorfooter{
+  \item First Author is with University A. E-mail: first@example.org.
+  \item Second Author is with University B. E-mail: second@example.org.
+}
+
+% After \bibliography{reference}, optional appendices use:
+% \appendix
+% \crefalias{section}{appendix}
+```
+
 ---
 
 ## 2. Dataset / Identifier Wrapping (`\nolinkurl`)
