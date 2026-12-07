@@ -274,3 +274,12 @@ TSWLatexianTemp*
 
 # Makeindex log files
 *.lpz
+
+## OS, Python scripts, and temporary scratch files
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+scratch/
+*-eps-converted-to.pdf
+

@@ -4,12 +4,20 @@
 %\documentclass[preprint]{vgtc}               % preprint
 %\documentclass[electronic]{vgtc}             % electronic version
 
+%% For IEEE TVCG / IEEE VIS journal-track papers, replace vgtc.cls with the
+%% official journal template (https://github.com/ieeevgtc/tvcg-journal-latex)
+%% rather than adding the [journal] option here.
+
+%% Use \cref{...} / \Cref{...} instead of \autoref{...} for cross-references.
 \graphicspath{{figs/}}
 \usepackage{times}
 \renewcommand*\ttdefault{txtt}
+\usepackage{cite}
+\usepackage{booktabs}
+\usepackage{microtype}
 \usepackage{mathptmx}
 
-% comment in following line for Japanese text
+% Uncomment the following line for Japanese drafts:
 % \usepackage[whole]{bxcjkjatype}
 
 \onlineid{0}
@@ -19,32 +27,33 @@
 %\ieeedoi{xx.xxxx/TVCG.201x.xxxxxxx}
 
 %% Paper title.
-
-\title{title}
-
-%% This is how authors are specified in the conference style
+\title{Paper Title}
 
 %% Author and Affiliation (single author).
-%%\author{Roy G. Biv\thanks{e-mail: roy.g.biv@aol.com}}
-%%\affiliation{\scriptsize Allied Widgets Research}
+%\author{Roy G. Biv\thanks{e-mail: roy.g.biv@aol.com}}
+%\affiliation{\scriptsize Allied Widgets Research}
 
-%% Author and Affiliation (multiple authors with single affiliations).
-%%\author{Roy G. Biv\thanks{e-mail: roy.g.biv@aol.com} %
-%%\and Ed Grimley\thanks{e-mail:ed.grimley@aol.com} %
-%%\and Martha Stewart\thanks{e-mail:martha.stewart@marthastewart.com}}
-%%\affiliation{\scriptsize Martha Stewart Enterprises \\ Microsoft Research}
+%% Author and Affiliation (multiple authors with single affiliation).
+%\author{Roy G. Biv\thanks{e-mail: roy.g.biv@aol.com} %
+%\and Ed Grimley\thanks{e-mail: ed.grimley@aol.com}}
+%\affiliation{\scriptsize Martha Stewart Enterprises}
 
-%% Author and Affiliation (multiple authors with multiple affiliations)
-\author{Author1 \thanks{e-mail: author1@example.com}\\ \scriptsize Author1 Affiliation %
-\and Author2 \thanks{e-mail: author2@example.com}\\ \scriptsize Author2 Affiliation}
+%% Author and Affiliation (multiple authors with multiple affiliations).
+\author{Author1\thanks{e-mail: author1@example.com}\\ \scriptsize Author1 Affiliation %
+\and Author2\thanks{e-mail: author2@example.com}\\ \scriptsize Author2 Affiliation}
+
+%% Plain-text author names for PDF metadata (replaced with "anonymous authors" in review mode).
+\shortauthor{Author1 and Author2}
 
 % \teaser{
 %   \centering
-%   \includegraphics[width=17cm]{teaser.pdf}
-%   \caption{teaser image}
+%   \includegraphics[width=\linewidth, alt={Brief description of the teaser visualization.}]{teaser-overview.pdf}
+%   \caption{Overview teaser caption describing what is shown, visual encodings, and the main takeaway.}
+%   \label{fig:teaser-overview}
 % }
+
 \abstract{
-  abstract section.
+  Abstract section.
 }
 
 \keywords{Visualization.}
@@ -53,7 +62,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%% START OF THE PAPER %%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{document}
 \firstsection{Introduction}
@@ -65,10 +74,26 @@ Introduction section.
 
 Related work section.
 
+\section{Conclusion}
+
+Conclusion section.
+
+%% Uncomment the following sections as needed for camera-ready or review submissions.
+% \section*{Supplemental Materials}
+% \label{sec:supplemental-materials}
+% All supplemental materials are available at \url{https://example.org/}, released under a CC BY 4.0 license.
+
+% \section*{Figure Credits}
+% \label{sec:figure-credits}
+% No third-party figures are reused without attribution.
+
 \acknowledgments{
-  acknowledgements
+  Acknowledgements.
 }
 
 \bibliographystyle{abbrv-doi}
+%\bibliographystyle{abbrv-doi-hyperref}
+%\bibliographystyle{abbrv-doi-narrow}
+%\bibliographystyle{abbrv-doi-hyperref-narrow}
 \bibliography{reference}
 \end{document}
